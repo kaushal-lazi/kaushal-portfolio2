@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaushal Ramajayam - Digital Marketing Portfolio</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #0f172a;
+    color: #f8fafc;
+  }
+  a { color:#38bdf8; text-decoration:none; }
+
+  /* HEADER */
+  header {
+    text-align:center;
+    padding:80px 20px;
+    background: linear-gradient(135deg,#1f2937,#111827);
+    color:#facc15;
+    animation: fadeIn 2s ease;
+  }
+  header h1 { font-size:3rem; margin-bottom:15px; letter-spacing:2px; }
+  header p { font-size:1.2rem; opacity:0.8; max-width:700px; margin:auto; line-height:1.7; }
+
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  @keyframes grow { from {width:0;} to {width:100%;} }
+  @keyframes fadeUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+
+  /* PROJECTS */
+  .projects {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    padding:50px 20px;
+    max-width:1200px;
+    margin:auto;
+  }
+  .card {
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    opacity:0;
+    transform: translateY(50px);
+    animation: fadeUp 1s forwards;
+  }
+  .card:hover { transform: translateY(-10px); box-shadow:0 20px 50px rgba(0,0,0,0.7); }
+  .card img {
+    width:100%;
+    border-radius:15px;
+    margin-bottom:15px;
+    transition: transform 0.3s ease;
+  }
+  .card img:hover { transform: scale(1.05); }
+  .card h3 { margin:0 0 10px 0; color:#facc15; font-size:1.5rem; letter-spacing:1px; }
+  .card p { font-size:0.95rem; opacity:0.85; line-height:1.6; }
+
+  /* PROGRESS BARS */
+  .bar { background: rgba(255,255,255,0.08); border-radius: 30px; margin: 15px 0; overflow: hidden; }
+  .bar span {
+    display:block;
+    padding:12px 20px;
+    background: linear-gradient(90deg, #38bdf8, #c084fc);
+    font-weight:600;
+    border-radius:30px;
+    animation: grow 2s ease forwards;
+  }
+  .bar.gold span { background: linear-gradient(90deg,#facc15,#f59e0b); }
+
+  /* ANALYTICS */
+  #analytics {
+    padding:60px 20px;
+    max-width:1200px;
+    margin:auto;
+  }
+  #analytics h2 { text-align:center; margin-bottom:40px; color:#facc15; }
+  .chart-container {
+    background:#1e293b;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+  }
+
+  .project-charts {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    margin-top:40px;
+  }
+
+  canvas { border-radius:12px; }
+
+  /* RESPONSIVE */
+  @media(max-width:700px) {
+    .projects, .project-charts { grid-template-columns:1fr; }
+    .card img { width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Kaushal Ramajayam</h1>
+  <p>Luxury Digital Marketing & System Analysis Portfolio</p>
+</header>
+
+<!-- PROJECTS -->
+<section class="projects">
+  <div class="card">
+    <img src="https://via.placeholder.com/400x200?text=ICBT+Prom+Night" alt="ICBT Prom Night">
+    <h3>ICBT Prom Night</h3>
+    <p>Managed social media campaigns, Instagram reels, and engagement strategy for the annual prom night event.</p>
+    <div class="bar"><span style="width:85%">Engagement 85%</span></div>
+  </div>
+  <div class="card">
+    <img src="https://via.placeholder.com/400x200?text=Gallery+Cafe" alt="Gallery Café">
+    <h3>The Gallery Café</h3>
+    <p>Designed online pre-order system, website promotions, and managed digital campaigns for cafe clientele.</p>
+    <div class="bar gold"><span style="width:70%">Reach 70%</span></div>
+  </div>
+  <div class="card">
+    <img src="https://via.placeholder.com/400x200?text=Gym+Management" alt="Gym Management">
+    <h3>Gym Management Solution</h3>
+    <p>Created marketing strategies, analyzed subscription growth, and improved client engagement using digital tools.</p>
+    <div class="bar"><span style="width:60%">Growth 60%</span></div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics">
+  <h2>Overall Campaign Analytics</h2>
+  <div class="chart-container">
+    <canvas id="barChart"></canvas>
+  </div>
+  <div class="chart-container">
+    <canvas id="lineChart"></canvas>
+  </div>
+  <div class="chart-container">
+    <canvas id="pieChart"></canvas>
+  </div>
+
+  <h2>Project Growth</h2>
+  <div class="project-charts">
+    <div class="chart-container">
+      <h3 style="text-align:center; color:#facc15;">ICBT Prom Night</h3>
+      <canvas id="chartPromNight" style="height:180px;"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3 style="text-align:center; color:#facc15;">The Gallery Café</h3>
+      <canvas id="chartGalleryCafe" style="height:180px;"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3 style="text-align:center; color:#facc15;">Gym Management Concept</h3>
+      <canvas id="chartGym" style="height:180px;"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS SCRIPT -->
+<script>
+  // Overall Bar Chart
+  new Chart(document.getElementById('barChart'), {
+    type:'bar',
+    data:{ labels:['Followers','Reach','Engagement','CTR','Conversions'],
+      datasets:[{ data:[85,70,60,2.8,40], backgroundColor:['#38bdf8','#38bdf8','#38bdf8','#facc15','#facc15'], borderRadius:10 }]},
+    options:{ responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+
+  // Overall Line Chart
+  new Chart(document.getElementById('lineChart'), {
+    type:'line',
+    data:{ labels:['Jan','Feb','Mar','Apr','May'],
+      datasets:[{ data:[10,30,45,60,85], borderColor:'#38bdf8', backgroundColor:'rgba(56,189,248,0.2)', fill:true, tension:0.4, pointRadius:6, pointHoverRadius:10 }]},
+    options:{ responsive:true }
+  });
+
+  // Overall Pie Chart
+  new Chart(document.getElementById('pieChart'), {
+    type:'pie',
+    data:{ labels:['Instagram','Facebook','Website','Email'],
+      datasets:[{ data:[45,25,20,10], backgroundColor:['#38bdf8','#c084fc','#facc15','#0ea5e9'] }]},
+    options:{ responsive:true }
+  });
+
+  // Project Growth Charts
+  new Chart(document.getElementById('chartPromNight'), {
+    type:'line',
+    data:{ labels:['Week1','Week2','Week3','Week4'],
+      datasets:[{ data:[20,35,50,85], borderColor:'#38bdf8', backgroundColor:'rgba(56,189,248,0.3)', fill:true, tension:0.4, pointRadius:5, pointHoverRadius:8 }]},
+    options:{ responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+
+  new Chart(document.getElementById('chartGalleryCafe'), {
+    type:'line',
+    data:{ labels:['Week1','Week2','Week3','Week4'],
+      datasets:[{ data:[15,25,40,70], borderColor:'#c084fc', backgroundColor:'rgba(192,132,252,0.3)', fill:true, tension:0.4, pointRadius:5, pointHoverRadius:8 }]},
+    options:{ responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+
+  new Chart(document.getElementById('chartGym'), {
+    type:'line',
+    data:{ labels:['Week1','Week2','Week3','Week4'],
+      datasets:[{ data:[10,25,40,60], borderColor:'#facc15', backgroundColor:'rgba(250,204,21,0.3)', fill:true, tension:0.4, pointRadius:5, pointHoverRadius:8 }]},
+    options:{ responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+</script>
+</body>
+</html>
